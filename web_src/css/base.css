@@ -31,6 +31,18 @@
   --button-spacing: 0.33rem;
 }
 
+@media (min-width: 1440px) {
+  :root {
+    --page-margin-x: 48px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --page-margin-x: 64px;
+  }
+}
+
 @media (min-width: 768px) and (max-width: 1200px) {
   :root {
     --page-margin-x: 16px;
@@ -68,7 +80,7 @@ html, body {
 
 body {
   line-height: 20px;
-  font-family: var(--fonts-regular);
+  font-family: var(--font-ui, var(--fonts-regular));
   color: var(--color-text);
   background-color: var(--color-body);
   tab-size: var(--tab-size);
@@ -79,14 +91,14 @@ body {
 }
 
 textarea {
-  font-family: var(--fonts-regular);
+  font-family: var(--font-ui, var(--fonts-regular));
 }
 
 pre,
 code,
 kbd,
 samp {
-  font-family: var(--fonts-monospace);
+  font-family: var(--font-mono, var(--fonts-monospace));
 }
 
 pre,
@@ -121,6 +133,12 @@ h6 {
 
 h1,
 h2,
+h3 {
+  font-family: var(--font-display, var(--font-ui, var(--fonts-regular)));
+}
+
+h1,
+h2,
 h3,
 h4,
 h5 {
@@ -133,14 +151,19 @@ h5 {
 h1 {
   min-height: 1rem;
   font-size: 2rem;
+  font-weight: var(--font-weight-bold);
+  letter-spacing: -0.02em;
 }
 
 h2 {
   font-size: 1.71428571rem;
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: -0.01em;
 }
 
 h3 {
   font-size: 1.28571429rem;
+  font-weight: var(--font-weight-semibold);
 }
 
 h4 {
@@ -1042,7 +1065,7 @@ overflow-menu .ui.label {
   text-align: right !important;
   color: var(--color-text-light-2);
   width: 1%;
-  font-family: var(--fonts-monospace);
+  font-family: var(--font-mono, var(--fonts-monospace));
 }
 
 .lines-num span.bottom-line::after {
@@ -1064,7 +1087,7 @@ overflow-menu .ui.label {
 .lines-num,
 .lines-code {
   font-size: 12px;
-  font-family: var(--fonts-monospace);
+  font-family: var(--font-mono, var(--fonts-monospace));
   line-height: 20px;
   padding-top: 0;
   padding-bottom: 0;
@@ -1090,7 +1113,7 @@ overflow-menu .ui.label {
 }
 
 .code-inner {
-  font: 12px var(--fonts-monospace);
+  font: 12px var(--font-mono, var(--fonts-monospace));
   white-space: pre-wrap;
   word-break: break-all;
   overflow-wrap: anywhere;
